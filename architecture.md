@@ -174,7 +174,7 @@ sequenceDiagram
     S->>D: Start transaction and insert unique activity
     alt Duplicate event
         D-->>S: Duplicate key
-        S-->>A: Already processed; no extra points
+        S-->>A: Already processed, no extra points
     else New event with identified company
         S->>D: Atomically update raw score and capped score
         opt Threshold crossed from below 70 to 70 or above
